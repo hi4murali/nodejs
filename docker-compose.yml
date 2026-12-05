@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ledgerflow-postgres
+    restart: unless-stopped
+    ports:
+      - '5434:5432'
+    environment:
+      POSTGRES_USER: ledger
+      POSTGRES_PASSWORD: ledger_secret
+      POSTGRES_DB: ledger_dev
+    volumes:
+      - ledgerflow_pgdata:/var/lib/postgresql/data
+      - ./docker/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ledger -d ledger_dev']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  ledgerflow_pgdata:

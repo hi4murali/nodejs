@@ -1,0 +1,36 @@
+{
+  "name": "ledgerflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LedgerFlow - Expense & Budget Tracker (Angular, NestJS, PostgreSQL, Prisma, Playwright)",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "e2e"
+  ],
+  "scripts": {
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "build:shared": "npm run build -w @ledgerflow/shared",
+    "db:generate": "npm run prisma:generate -w @ledgerflow/api",
+    "db:migrate": "npm run prisma:migrate -w @ledgerflow/api",
+    "db:seed": "npm run prisma:seed -w @ledgerflow/api",
+    "db:studio": "npm run prisma:studio -w @ledgerflow/api",
+    "dev:api": "npm run start:dev -w @ledgerflow/api",
+    "dev:web": "npm run start -w @ledgerflow/web",
+    "dev": "npm run build:shared && concurrently -n api,web -c blue,magenta \"npm run dev:api\" \"npm run dev:web\"",
+    "build": "npm run build:shared && npm run build -w @ledgerflow/api && npm run build -w @ledgerflow/web",
+    "test:api": "npm run test -w @ledgerflow/api && npm run test:e2e -w @ledgerflow/api",
+    "test:e2e": "npm run test -w @ledgerflow/e2e",
+    "test:e2e:ui": "npm run test:ui -w @ledgerflow/e2e"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "overrides": {
+    "rxjs": "7.8.2"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.angular/
+.env
+coverage/
+e2e/.auth/
+e2e/playwright-report/
+e2e/test-results/
+*.tsbuildinfo
+.DS_Store
